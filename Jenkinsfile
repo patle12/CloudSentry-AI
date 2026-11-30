@@ -10,29 +10,29 @@ pipeline {
         stage('Checkout') {
             steps {
                 echo 'CloudSentry AI - GitHub Checkout Successful'
-                sh 'pwd'
-                sh 'ls -la'
             }
         }
 
-        stage('Build') {
+        stage('Docker Build') {
             steps {
-                echo 'CloudSentry AI Build Stage Started'
-                echo 'Preparing application for build'
+                echo 'Building CloudSentry AI Docker Image'
+
+                sh 'docker build -t cloudsentry-ai:jenkins .'
             }
         }
 
-        stage('Test') {
+        stage('Application Health Test') {
             steps {
-                echo 'CloudSentry AI Test Stage Started'
-                echo 'Basic pipeline test successful'
+                echo 'Checking CloudSentry API Health'
+
+                sh 'curl -f http://host.docker.internal:5000/health'
             }
         }
     }
 
     post {
         success {
-            echo 'CloudSentry AI Pipeline Completed Successfully!'
+            echo 'CloudSentry AI Docker Pipeline Completed Successfully!'
         }
 
         failure {
