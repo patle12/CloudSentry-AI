@@ -29,6 +29,8 @@ pipeline {
             }
         }
             stage('Deploy Application') {
+
+        
             steps {
                 echo 'Deploying CloudSentry AI'
 
@@ -43,6 +45,7 @@ pipeline {
                 sh 'curl -f http://host.docker.internal:5001/health'
             }
         }
+    }
     post {
         success {
             echo 'CloudSentry AI Docker Pipeline Completed Successfully!'
