@@ -1,0 +1,11 @@
+
+services:
+  cloudsentry-api:
+    build: .
+    image: cloudsentry-ai:v1
+    container_name: cloudsentry-container
+
+    ports:
+      - "5000:5000"
+
+    restart: unless-stopped
