@@ -39,12 +39,12 @@ COOLDOWN_SECONDS = 60
 
 def send_email_alert(metric, usage, status):
     if not all([SENDER_EMAIL, RECEIVER_EMAIL]):
-        print("EMAIL ERROR: Sender or receiver email missing")
+        print("EMAIL ERROR: Sender or receiver email missing", flush=True)
         return False
 
     try:
         if not TOKEN_FILE.exists():
-            print("EMAIL ERROR: token.json not found")
+            print("EMAIL ERROR: token.json not found", flush=True)
             return False
 
         creds = Credentials.from_authorized_user_file(
@@ -58,7 +58,7 @@ def send_email_alert(metric, usage, status):
             )
 
         if not creds.valid:
-            print("EMAIL ERROR: Gmail authorization is invalid")
+            print("EMAIL ERROR: Gmail authorization is invalid", flush=True)
             return False
 
         message = EmailMessage()
@@ -86,11 +86,11 @@ def send_email_alert(metric, usage, status):
             body={"raw": encoded_message}
         ).execute()
 
-        print(f"EMAIL SENT: {metric} alert")
+        print(f"EMAIL SENT: {metric} alert", flush=True)
         return True
 
     except Exception as error:
-        print(f"EMAIL FAILED: {error}")
+        print(f"EMAIL FAILED: {error}", flush=True)
         return False
 
 
