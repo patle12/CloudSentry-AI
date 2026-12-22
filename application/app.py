@@ -206,5 +206,18 @@ def test_email():
     }), 500
 
 
+@app.route("/test-alert", methods=["POST"])
+def test_alert():
+    manage_alert(
+        "CPU",
+        85,
+        "HIGH CPU ALERT - AUTOMATIC TEST"
+    )
+    return jsonify({
+        "status": "success",
+        "message": "Automatic CPU alert test triggered"
+    }), 200
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=False)
+
