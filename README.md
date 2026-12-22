@@ -1,4 +1,5 @@
-# CloudSentry AI – Intelligent Cloud Monitoring & Anomaly Detection
+
+# CloudSentry AI â€“ Intelligent Cloud Monitoring & Anomaly Detection
 
 ## Project Overview
 
@@ -16,6 +17,7 @@ It provides a web-based dashboard for real-time monitoring and sends email notif
 - Email notifications using Gmail API
 - Docker containerization
 - Jenkins CI/CD pipeline
+- Automated application testing
 - Flask-based monitoring dashboard
 - Health check API
 
@@ -30,6 +32,7 @@ It provides a web-based dashboard for real-time monitoring and sends email notif
 - Git and GitHub
 - Gmail API
 - psutil
+- Python unittest
 
 ## System Architecture
 
@@ -39,7 +42,7 @@ It provides a web-based dashboard for real-time monitoring and sends email notif
 4. Anomaly detection checks unusual resource usage.
 5. Email notifications are sent when alerts are triggered.
 6. Docker runs the application in a container.
-7. Jenkins automates the build and deployment process.
+7. Jenkins automates testing, building and deployment.
 
 ## API Endpoints
 
@@ -82,14 +85,45 @@ Open dashboard:
 http://localhost:5000
 ```
 
-## Jenkins CI/CD
+## Jenkins CI/CD Pipeline
 
-The Jenkins pipeline automates:
+The Jenkins pipeline automates the following stages:
 
-1. Fetching source code from GitHub.
-2. Building the Docker image.
-3. Deploying the application container.
-4. Performing application health checks.
+1. GitHub source code checkout.
+2. Docker image build.
+3. Automated application testing.
+4. Existing application health check.
+5. Docker container deployment.
+6. Deployment health verification.
+
+### Automated Testing
+
+Automated tests are executed inside the Docker image using Python unittest.
+
+Command:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+### Test Results
+
+Jenkins Build #16 completed successfully.
+
+- Health endpoint test: Passed
+- Alerts endpoint test: Passed
+- Email endpoint test: Passed (mocked email)
+- Metrics endpoint test: Passed
+- Alert endpoint test: Passed
+
+**Total: 5 tests passed, 0 failures.**
+
+### Deployment Verification
+
+- Docker image built successfully.
+- Application deployment completed successfully.
+- Deployment health endpoint returned healthy status.
+- Jenkins pipeline final status: SUCCESS.
 
 ## Testing
 
@@ -99,6 +133,7 @@ The Jenkins pipeline automates:
 - Manual email notification tested successfully.
 - Simulated CPU alert tested successfully.
 - Gmail alert notification received successfully.
+- Automated unit tests passed in Jenkins.
 
 **Note:** The CPU alert test uses simulated 85% CPU usage. It does not represent an actual CPU threshold crossing.
 
@@ -107,6 +142,13 @@ The Jenkins pipeline automates:
 - Sensitive credentials are excluded using `.gitignore`.
 - Gmail OAuth credentials are not committed to GitHub.
 - Docker build excludes sensitive credential files.
+- Jenkins credentials are used for deployment.
+
+## Deployment Scope
+
+CloudSentry AI currently runs using local Docker containers and Jenkins CI/CD.
+
+AWS cloud deployment has not been performed.
 
 ## Future Improvements
 
@@ -130,14 +172,13 @@ https://github.com/patle12/CloudSentry-AI
 flowchart TD
     A[GitHub Repository] --> B[Jenkins CI/CD]
     B --> C[Docker Image Build]
-    C --> D[Docker Container]
-    D --> E[Flask Application]
-    E --> F[CPU and RAM Monitoring]
-    F --> G[Anomaly Detection]
-    G --> H[Threshold Alert]
-    H --> I[Gmail Notification]
-    E --> J[Web Dashboard]
-    F --> J
+    C --> D[Automated Tests]
+    D --> E[Docker Deployment]
+    E --> F[Flask Application]
+    F --> G[CPU and RAM Monitoring]
+    G --> H[Anomaly Detection]
+    H --> I[Threshold Alert]
+    I --> J[Gmail Notification]
+    F --> K[Web Dashboard]
+    G --> K
 ```
-
-
