@@ -40,12 +40,12 @@ COOLDOWN_SECONDS = 60
 def send_email_alert(metric, usage, status):
     if not all([SENDER_EMAIL, RECEIVER_EMAIL]):
         print("EMAIL ERROR: Sender or receiver email missing")
-        return
+        return False
 
     try:
         if not TOKEN_FILE.exists():
             print("EMAIL ERROR: token.json not found")
-            return
+            return False
 
         creds = Credentials.from_authorized_user_file(
             str(TOKEN_FILE), SCOPES
@@ -59,7 +59,7 @@ def send_email_alert(metric, usage, status):
 
         if not creds.valid:
             print("EMAIL ERROR: Gmail authorization is invalid")
-            return
+            return False
 
         message = EmailMessage()
         message["To"] = RECEIVER_EMAIL
@@ -87,9 +87,11 @@ def send_email_alert(metric, usage, status):
         ).execute()
 
         print(f"EMAIL SENT: {metric} alert")
+        return True
 
     except Exception as error:
         print(f"EMAIL FAILED: {error}")
+        return False
 
 
 def detect_anomaly(current_value, history):
@@ -182,6 +184,26 @@ def metrics():
         "ram_status": ram_status,
         "timestamp": datetime.now(timezone.utc).isoformat()
     })
+
+
+@app.route("/test-email", methods=["POST"])
+def test_email():
+    success = send_email_alert(
+        "TEST CPU",
+        85,
+        "HIGH CPU ALERT - MANUAL TEST"
+    )
+
+    if success:
+        return jsonify({
+            "status": "success",
+            "message": "Test email sent successfully"
+        }), 200
+
+    return jsonify({
+        "status": "error",
+        "message": "Test email failed. Check container logs."
+    }), 500
 
 
 if __name__ == "__main__":
