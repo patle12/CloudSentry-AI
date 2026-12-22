@@ -23,17 +23,37 @@ pipeline {
 
         stage('Application Health Test') {
             steps {
-                echo 'Checking CloudSentry API Health'
+                echo 'Checking existing CloudSentry API'
                 sh 'curl -f http://host.docker.internal:5000/health'
             }
         }
 
         stage('Deploy Application') {
             steps {
-                echo 'Deploying CloudSentry AI'
+                withCredentials([
+                    file(credentialsId: 'gmail-token', variable: 'GMAIL_TOKEN_FILE'),
+                    string(credentialsId: 'gmail-sender', variable: 'SENDER_EMAIL'),
+                    string(credentialsId: 'gmail-receiver', variable: 'RECEIVER_EMAIL')
+                ]) {
+                    sh '''
+                        set +x
 
-                sh 'docker rm -f cloudsentry-deploy || true'
-                sh 'docker run -d --restart unless-stopped --name cloudsentry-deploy -p 5001:5000 cloudsentry-ai:jenkins'
+                        docker rm -f cloudsentry-deploy || true
+
+                        docker create \
+                          --restart unless-stopped \
+                          --name cloudsentry-deploy \
+                          -p 5001:5000 \
+                          -e SENDER_EMAIL="$SENDER_EMAIL" \
+                          -e RECEIVER_EMAIL="$RECEIVER_EMAIL" \
+                          -e TOKEN_FILE=/app/token.json \
+                          cloudsentry-ai:jenkins
+
+                        docker cp "$GMAIL_TOKEN_FILE" cloudsentry-deploy:/app/token.json
+
+                        docker start cloudsentry-deploy
+                    '''
+                }
             }
         }
 
@@ -52,7 +72,6 @@ pipeline {
                         sleep 5
                     done
 
-                    echo "Deployment health check failed"
                     docker logs --tail 50 cloudsentry-deploy || true
                     exit 1
                 '''
