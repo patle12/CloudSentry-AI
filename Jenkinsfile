@@ -21,6 +21,13 @@ pipeline {
             }
         }
 
+        stage('Automated Tests') {
+            steps {
+                echo 'Running CloudSentry AI automated tests'
+                sh 'docker run --rm cloudsentry-ai:jenkins python -m unittest discover -s tests -v'
+            }
+        }
+
         stage('Application Health Test') {
             steps {
                 echo 'Checking existing CloudSentry API'
