@@ -1,178 +1,125 @@
-# CloudSentry AI
+﻿# CloudSentry AI – Intelligent Cloud Monitoring & Anomaly Detection
 
-**AI-Powered Cloud Monitoring and Anomaly Detection Platform**
+## Project Overview
 
-CloudSentry AI is a Python-based monitoring application that tracks CPU and RAM usage, detects unusual resource patterns, records alerts, and sends email notifications using the Gmail API.
+CloudSentry AI is an intelligent cloud monitoring and anomaly detection project designed to monitor system resources such as CPU and RAM usage and identify unusual activity.
+
+It provides a web-based dashboard for real-time monitoring and sends email notifications when resource usage crosses defined thresholds.
 
 ## Features
 
 - Real-time CPU monitoring
 - Real-time RAM monitoring
-- Statistical anomaly detection
-- CPU and RAM threshold alerts
-- Alert history tracking
-- Gmail API email notifications
+- CPU and RAM usage graphs
+- Anomaly detection
+- Automatic threshold-based alerts
+- Email notifications using Gmail API
 - Docker containerization
 - Jenkins CI/CD pipeline
-- GitHub source code integration
-- Flask REST API
+- Flask-based monitoring dashboard
+- Health check API
 
-## Technology Stack
+## Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| Python | Application development |
-| Flask | Backend and REST API |
-| psutil | CPU and RAM monitoring |
-| Docker | Containerization |
-| Jenkins | CI/CD automation |
-| GitHub | Source code management |
-| Gmail API | Email notifications |
+- Python
+- Flask
+- HTML, CSS, JavaScript
+- Chart.js
+- Docker
+- Jenkins
+- Git and GitHub
+- Gmail API
+- psutil
 
-## Project Architecture
+## System Architecture
 
-```text
-Developer
-   |
-   v
-GitHub Repository
-   |
-   v
-Jenkins CI/CD Pipeline
-   |
-   v
-Docker Image Build
-   |
-   v
-CloudSentry AI Container
-   |
-   v
-Flask Monitoring API
-   |
-   +------ CPU Monitoring
-   |
-   +------ RAM Monitoring
-   |
-   +------ Anomaly Detection
-   |
-   +------ Alert History
-   |
-   v
-Gmail API Notifications
-```
-
-## Project Structure
-
-```text
-CloudSentry-AI/
-|
-+-- ai-engine/
-+-- application/
-|   +-- app.py
-|
-+-- backend/
-+-- docs/
-+-- Dockerfile
-+-- docker-compose.yml
-+-- Jenkinsfile
-+-- requirements.txt
-+-- README.md
-+-- .gitignore
-+-- .dockerignore
-```
+1. Python collects CPU and RAM metrics using psutil.
+2. Flask provides monitoring APIs.
+3. Dashboard displays resource usage graphs.
+4. Anomaly detection checks unusual resource usage.
+5. Email notifications are sent when alerts are triggered.
+6. Docker runs the application in a container.
+7. Jenkins automates the build and deployment process.
 
 ## API Endpoints
 
-| Endpoint | Method | Description |
-|---|---|---|
-| `/` | GET | Monitoring dashboard |
-| `/health` | GET | API health check |
-| `/metrics` | GET | CPU and RAM metrics |
-| `/alerts` | GET | Alert history |
-| `/test-email` | POST | Manual email test |
-| `/test-alert` | POST | Simulated automatic alert test |
+| Endpoint | Description |
+|---|---|
+| `/` | Monitoring dashboard |
+| `/health` | Application health status |
+| `/metrics` | CPU and RAM metrics |
+| `/alerts` | Recent anomaly alerts |
+| `/test-email` | Test email notification |
+| `/test-alert` | Simulate CPU alert |
 
-## Run Locally
+## Dashboard Screenshots
 
-### 1. Clone the repository
+### CloudSentry AI Dashboard
 
-```bash
-git clone https://github.com/patle12/CloudSentry-AI.git
-cd CloudSentry-AI
-```
+![CloudSentry Dashboard](docs/dashboard.png)
 
-### 2. Install dependencies
+### Anomaly Alerts
 
-```bash
-pip install -r requirements.txt
-```
+![CloudSentry Alerts](docs/alerts.png)
 
-### 3. Configure Gmail API
+## Docker Setup
 
-Configure Gmail OAuth credentials securely using environment variables and a valid OAuth token.
-
-Never commit `.env`, `credentials.json`, or `token.json` to GitHub.
-
-### 4. Run the application
+Build Docker image:
 
 ```bash
-python application/app.py
+docker build -t cloudsentry-ai .
 ```
 
-Open:
+Run Docker container:
+
+```bash
+docker run -d -p 5000:5000 --name cloudsentry-container cloudsentry-ai
+```
+
+Open dashboard:
 
 ```text
 http://localhost:5000
 ```
 
-## Docker Deployment
-
-Build the Docker image:
-
-```bash
-docker build -t cloudsentry-ai:jenkins .
-```
-
-The application can be deployed locally using Docker on port 5001.
-
 ## Jenkins CI/CD
 
-The Jenkins pipeline performs:
+The Jenkins pipeline automates:
 
-1. GitHub source code checkout.
-2. Docker image build.
-3. Existing application health check.
-4. Docker application deployment.
-5. Deployment health verification.
+1. Fetching source code from GitHub.
+2. Building the Docker image.
+3. Deploying the application container.
+4. Performing application health checks.
 
-## Testing Results
+## Testing
 
-The following tests have been performed in the local environment:
-
-- Flask health endpoint returned healthy.
+- Application health endpoint tested successfully.
 - CPU and RAM metrics returned successfully.
-- Ten consecutive monitoring requests completed successfully.
-- Simulated CPU alert was recorded.
-- Gmail automatic alert test email was received.
-- Docker deployment health check passed.
-- Jenkins Build #14 completed successfully.
+- Multiple metrics requests returned HTTP 200.
+- Manual email notification tested successfully.
+- Simulated CPU alert tested successfully.
+- Gmail alert notification received successfully.
 
-**Note:** Real CPU/RAM threshold crossing at 80% has not yet been verified.
-
-## Cost
-
-The current demonstration uses local Docker and Jenkins. No AWS EC2 resources were created through Terraform.
+**Note:** The CPU alert test uses simulated 85% CPU usage. It does not represent an actual CPU threshold crossing.
 
 ## Security
 
-- Keep OAuth credentials private.
-- Do not expose Gmail tokens or environment secrets.
-- Use restricted access for production deployments.
-- Replace Flask development server with a production WSGI server before production use.
+- Sensitive credentials are excluded using `.gitignore`.
+- Gmail OAuth credentials are not committed to GitHub.
+- Docker build excludes sensitive credential files.
+
+## Future Improvements
+
+- Production-ready WSGI server.
+- Improved anomaly detection.
+- Cloud deployment.
+- Monitoring history persistence.
+- Advanced alert management.
 
 ## Author
 
-**CloudSentry AI Project**
+CloudSentry AI Project
 
-GitHub Repository:  
+GitHub Repository:
+
 https://github.com/patle12/CloudSentry-AI
