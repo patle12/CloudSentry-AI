@@ -1,4 +1,4 @@
-﻿# CloudSentry AI – Intelligent Cloud Monitoring & Anomaly Detection
+# CloudSentry AI � Intelligent Cloud Monitoring & Anomaly Detection
 
 ## Project Overview
 
@@ -123,3 +123,21 @@ CloudSentry AI Project
 GitHub Repository:
 
 https://github.com/patle12/CloudSentry-AI
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[GitHub Repository] --> B[Jenkins CI/CD]
+    B --> C[Docker Image Build]
+    C --> D[Docker Container]
+    D --> E[Flask Application]
+    E --> F[CPU and RAM Monitoring]
+    F --> G[Anomaly Detection]
+    G --> H[Threshold Alert]
+    H --> I[Gmail Notification]
+    E --> J[Web Dashboard]
+    F --> J
+```
+
+
