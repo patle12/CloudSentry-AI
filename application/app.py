@@ -1,4 +1,5 @@
-﻿from datetime import datetime, timezone
+﻿
+from datetime import datetime, timezone
 from flask import Flask, jsonify, render_template
 from dotenv import load_dotenv
 import psutil
@@ -21,7 +22,10 @@ SENDER_EMAIL = os.getenv("SENDER_EMAIL")
 RECEIVER_EMAIL = os.getenv("RECEIVER_EMAIL")
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-TOKEN_FILE = BASE_DIR / "token.json"
+TOKEN_FILE = Path(
+    os.getenv("TOKEN_FILE", str(BASE_DIR / "token.json"))
+)
+
 SCOPES = ["https://www.googleapis.com/auth/gmail.send"]
 
 cpu_history = deque(maxlen=20)
@@ -35,7 +39,7 @@ COOLDOWN_SECONDS = 60
 
 def send_email_alert(metric, usage, status):
     if not all([SENDER_EMAIL, RECEIVER_EMAIL]):
-        print("EMAIL ERROR: Sender or receiver email missing in .env")
+        print("EMAIL ERROR: Sender or receiver email missing")
         return
 
     try:
@@ -49,7 +53,9 @@ def send_email_alert(metric, usage, status):
 
         if creds.expired and creds.refresh_token:
             creds.refresh(Request())
-            TOKEN_FILE.write_text(creds.to_json(), encoding="utf-8")
+            TOKEN_FILE.write_text(
+                creds.to_json(), encoding="utf-8"
+            )
 
         if not creds.valid:
             print("EMAIL ERROR: Gmail authorization is invalid")
@@ -59,6 +65,7 @@ def send_email_alert(metric, usage, status):
         message["To"] = RECEIVER_EMAIL
         message["From"] = SENDER_EMAIL
         message["Subject"] = f"CloudSentry AI Alert: {metric}"
+
         message.set_content(
             f"CloudSentry AI - Anomaly Alert\n\n"
             f"Metric: {metric}\n"
@@ -73,6 +80,7 @@ def send_email_alert(metric, usage, status):
         ).decode()
 
         service = build("gmail", "v1", credentials=creds)
+
         service.users().messages().send(
             userId="me",
             body={"raw": encoded_message}
@@ -92,6 +100,7 @@ def detect_anomaly(current_value, history):
     average = mean(history)
     deviation = pstdev(history)
     threshold = max(15, 2.5 * deviation)
+
     is_anomaly = current_value > average + threshold
 
     history.append(current_value)

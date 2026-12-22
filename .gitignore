@@ -11,3 +11,7 @@ __pycache__/
 # Google OAuth credentials
 credentials.json
 token.json
+
+.env.docker
+
+token.json
